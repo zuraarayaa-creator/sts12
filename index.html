@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroWaste</title>
+    
+    <!-- Font dari Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style> 
+        body { font-family: 'Inter', sans-serif; } 
+        .spa-section { display: none; }
+        .spa-section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+    <!-- Framework CSS Tailwind (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Komponen Tambahan Antarmuka DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" />
+
+    <!-- Komponen Tambahan Antarmuka Flowbite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.2.1/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-base-200 min-h-screen flex flex-col text-base-content">
+
+    <!-- Bagian Navigasi Atas -->
+    <div class="navbar bg-base-100 shadow-sm sticky top-0 z-40 px-4 lg:px-8">
+        <div class="navbar-start">
+            <div class="dropdown">
+                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+                </div>
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52" id="mobile-nav">
+                    <li><a href="#" data-target="home-section" class="active">Home</a></li>
+                    <li><a href="#" data-target="jadwal-section">Jadwal Sampah</a></li>
+                    <li><a href="#" data-target="laporan-section">Laporan Sampah</a></li>
+                    <li><a href="#" data-target="iuran-section">Iuran Sampah</a></li>
+                </ul>
+            </div>
+            <a class="btn btn-ghost text-xl gap-2 font-bold text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                </svg>
+                ZeroWaste
+            </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1 gap-2 font-medium" id="desktop-nav">
+                <li><a href="#" data-target="home-section" class="active">Home</a></li>
+                <li><a href="#" data-target="jadwal-section">Jadwal Sampah</a></li>
+                <li><a href="#" data-target="laporan-section">Laporan Sampah</a></li>
+                <li><a href="#" data-target="iuran-section">Iuran Sampah</a></li>
+            </ul>
+        </div>
+        <div class="navbar-end">
+            <button class="btn btn-primary btn-sm rounded-full px-6 shadow-md shadow-primary/30">Admin</button>
+        </div>
+    </div>
+
+    <!-- Bagian Konten Utama Halaman -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-7xl">
+        
+        <!-- ======================= BAGIAN BERANDA (HOME) ======================= -->
+        <section id="home-section" class="spa-section active">
+            <div class="hero rounded-3xl bg-base-100 shadow-sm p-10 mb-8 overflow-hidden relative">
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+                <div class="hero-content text-center relative z-10">
+                    <div class="max-w-3xl">
+                        <h1 class="text-4xl md:text-5xl font-extrabold mb-6">Zero<span class="text-primary">Waste</span></h1>
+                        <p class="py-6 text-lg text-base-content/70">Bersama mewujudkan lingkungan yang asri, bersih, dan sehat. Laporkan penumpukan sampah liar dan pantau transparansi iuran kebersihan warga dalam satu platform terpadu.</p>
+                        <div class="flex gap-4 justify-center mt-4">
+                            <button class="btn btn-primary shadow-lg shadow-primary/30 rounded-full px-8" onclick="navigateTo('laporan-section')">Buat Laporan</button>
+                            <button class="btn btn-outline btn-primary rounded-full px-8" onclick="navigateTo('jadwal-section')">Cek Jadwal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kotak Statistik 1 -->
+                <div class="stat bg-base-100 shadow-sm rounded-2xl border-t-4 border-primary">
+                    <div class="stat-figure text-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    </div>
+                    <div class="stat-title font-medium">Total Laporan Aktif</div>
+                    <div class="stat-value text-primary" id="dashboard-laporan-count">0</div>
+                    <div class="stat-desc mt-1">Laporan masalah warga</div>
+                </div>
+                <!-- Kotak Statistik 2 -->
+                <div class="stat bg-base-100 shadow-sm rounded-2xl border-t-4 border-secondary">
+                    <div class="stat-figure text-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    </div>
+                    <div class="stat-title font-medium">Data Iuran Tercatat</div>
+                    <div class="stat-value text-secondary" id="dashboard-iuran-count">0</div>
+                    <div class="stat-desc mt-1">Pembayaran warga tercatat</div>
+                </div>
+                <!-- Kotak Statistik 3 -->
+                <div class="stat bg-base-100 shadow-sm rounded-2xl border-t-4 border-accent">
+                    <div class="stat-figure text-accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    </div>
+                    <div class="stat-title font-medium">Jadwal Minggu Ini</div>
+                    <div class="stat-value text-accent">3</div>
+                    <div class="stat-desc mt-1">Hari pengambilan sampah</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= BAGIAN JADWAL SAMPAH ======================= -->
+        <section id="jadwal-section" class="spa-section">
+            <div class="card bg-base-100 shadow-sm mb-6">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-2">Jadwal Pengambilan Sampah</h2>
+                    <p class="text-base-content/70 mb-6">Berikut adalah jadwal rutin pengambilan sampah oleh petugas kebersihan di kampung kita.</p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-base-200">
+                        <table class="table w-full text-base">
+                            <thead class="text-xs text-gray-400 uppercase bg-transparent border-b border-base-200">
+                                <tr>
+                                    <th class="font-semibold py-4">HARI KERJA</th>
+                                    <th class="font-semibold py-4">JAM OPERASIONAL</th>
+                                    <th class="font-semibold py-4">KATEGORI SAMPAH</th>
+                                    <th class="font-semibold py-4">STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-base-200">
+                                <tr class="hover">
+                                    <td class="font-bold py-4">Senin</td>
+                                    <td class="text-base-content/70"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>06:30 - 09:00</td>
+                                    <td class="text-base-content/70">Organik (Sisa Makanan, Daun)</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">
+                                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Aktif
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover">
+                                    <td class="font-bold text-success py-4">Selasa</td>
+                                    <td class="text-base-content/70">Libur</td>
+                                    <td class="text-base-content/70">-</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700">
+                                            <span class="w-2 h-2 rounded-full bg-gray-800"></span> Libur
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover">
+                                    <td class="font-bold py-4">Rabu</td>
+                                    <td class="text-base-content/70"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>07:00 - 09:00</td>
+                                    <td class="text-base-content/70">Anorganik (Plastik, Kertas)</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">
+                                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Aktif
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover">
+                                    <td class="font-bold py-4">Kamis</td>
+                                    <td class="text-base-content/70">Libur</td>
+                                    <td class="text-base-content/70">-</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700">
+                                            <span class="w-2 h-2 rounded-full bg-gray-800"></span> Libur
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover">
+                                    <td class="font-bold py-4">Jumat</td>
+                                    <td class="text-base-content/70"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>06:00 - 10:00</td>
+                                    <td class="text-base-content/70">B3 & Residu (Kaca, Baterai)</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-700">
+                                            <span class="w-2 h-2 rounded-full bg-yellow-500"></span> Perlu Sortir
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover">
+                                    <td class="font-bold py-4">Sabtu</td>
+                                    <td class="text-base-content/70"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>07:00 - 12:00</td>
+                                    <td class="text-base-content/70">Layanan Ekstra (Barang Besar)</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">
+                                            <span class="w-2 h-2 rounded-full bg-blue-500"></span> Sesuai Request
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover">
+                                    <td class="font-bold py-4">Minggu</td>
+                                    <td class="text-base-content/70"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>06:00 - 08:00</td>
+                                    <td class="text-base-content/70">Kerja Bakti Warga</td>
+                                    <td>
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">
+                                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Aktif
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= BAGIAN KELUHAN & LAPORAN ======================= -->
+        <section id="laporan-section" class="spa-section">
+            <h2 class="text-3xl font-bold mb-6">Laporan Sampah Liar</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Formulir Penulisan Laporan -->
+                <div class="lg:col-span-1">
+                    <div class="card bg-base-100 shadow-md sticky top-24">
+                        <div class="card-body p-6">
+                            <h3 class="card-title text-xl mb-4">Buat Laporan Baru</h3>
+                            <form id="form-laporan">
+                                <div class="form-control w-full mb-4">
+                                    <label class="label"><span class="label-text font-medium">Nama Pelapor</span></label>
+                                    <input type="text" id="lap-nama" placeholder="Masukkan nama..." class="input input-bordered w-full" required />
+                                </div>
+                                <div class="form-control w-full mb-4">
+                                    <label class="label"><span class="label-text font-medium">Lokasi Kejadian</span></label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="lap-lokasi" placeholder="Alamat/Lokasi..." class="input input-bordered w-full" required />
+                                        <button type="button" class="w-12 h-12 flex items-center justify-center shrink-0 rounded-lg border-2 border-emerald-500 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-colors tooltip tooltip-left" data-tip="Dapatkan Lokasi GPS" onclick="getLocation()">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                        </button>
+                                    </div>
+                                    <label class="label hidden" id="lokasi-loading"><span class="label-text-alt text-warning text-xs">Mencari lokasi GPS...</span></label>
+                                </div>
+                                <div class="form-control w-full mb-4">
+                                    <label class="label"><span class="label-text font-medium">Deskripsi Masalah</span></label>
+                                    <textarea id="lap-deskripsi" placeholder="Jelaskan volume sampah, jenis, dll..." class="textarea textarea-bordered h-24" required></textarea>
+                                </div>
+                                <div class="form-control w-full mb-6">
+                                    <label class="label"><span class="label-text font-medium">Unggah Foto (Max ±1MB)</span></label>
+                                    <input type="file" id="lap-foto" accept="image/*" class="block w-full text-sm text-base-content border border-base-300 rounded-lg cursor-pointer bg-base-100 focus:outline-none file:mr-4 file:py-2.5 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-emerald-500 file:text-white focus:border-emerald-500 file:cursor-pointer hover:file:bg-emerald-600 transition-all shadow-sm" required />
+                                    <!-- Pratinjau Tampilan Gambar yang Dipilih -->
+                                    <div id="lap-preview-container" class="mt-3 hidden">
+                                        <img id="lap-preview" src="" alt="Preview" class="w-full h-40 object-cover rounded-xl border border-base-300" />
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full text-white bg-emerald-500 hover:bg-emerald-600 focus:ring-4 focus:ring-emerald-300 font-medium rounded-lg text-sm px-5 py-3 text-center transition-all">Kirim Laporan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Kotak Laporan yang Sudah Dibuat -->
+                <div class="lg:col-span-2">
+                    <div id="laporan-list" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Kartu laporan akan dimuat dari JS -->
+                    </div>
+                    <div id="laporan-empty" class="hidden flex flex-col items-center justify-center p-12 bg-base-100 rounded-2xl shadow-sm border border-dashed border-base-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-base-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        <p class="text-xl font-medium text-base-content/50">Belum ada laporan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= BAGIAN DATA IURAN ======================= -->
+        <section id="iuran-section" class="spa-section">
+            <h2 class="text-3xl font-bold mb-6">Data Iuran Sampah Bulanan</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Formulir Pencatatan Iuran Baru -->
+                <div class="lg:col-span-1">
+                    <div class="card bg-base-100 shadow-md sticky top-24">
+                        <div class="card-body p-6">
+                            <h3 class="card-title text-xl mb-4">Catat Iuran Warga</h3>
+                            <form id="form-iuran">
+                                <div class="form-control w-full mb-4">
+                                    <label class="label"><span class="label-text font-medium">Nama Kepala Keluarga</span></label>
+                                    <input type="text" id="iur-nama" placeholder="Misal: Bapak Budi" class="input input-bordered w-full" required />
+                                </div>
+                                <div class="form-control w-full mb-4">
+                                    <label class="label"><span class="label-text font-medium">Bulan Pembayaran</span></label>
+                                    <select id="iur-bulan" class="select select-bordered w-full" required>
+                                        <option value="" disabled selected>Pilih Bulan</option>
+                                        <option value="Januari">Januari</option>
+                                        <option value="Februari">Februari</option>
+                                        <option value="Maret">Maret</option>
+                                        <option value="April">April</option>
+                                        <option value="Mei">Mei</option>
+                                        <option value="Juni">Juni</option>
+                                        <option value="Juli">Juli</option>
+                                        <option value="Agustus">Agustus</option>
+                                        <option value="September">September</option>
+                                        <option value="Oktober">Oktober</option>
+                                        <option value="November">November</option>
+                                        <option value="Desember">Desember</option>
+                                    </select>
+                                </div>
+                                <div class="form-control w-full mb-4">
+                                    <label class="label"><span class="label-text font-medium">Tanggal Jatuh Tempo</span></label>
+                                    <input type="date" id="iur-jatuhtempo" class="input input-bordered w-full" required />
+                                </div>
+                                <div class="form-control w-full mb-6">
+                                    <label class="label"><span class="label-text font-medium">Status</span></label>
+                                    <select id="iur-status" class="select select-bordered w-full" required>
+                                        <option value="Lunas">Lunas</option>
+                                        <option value="Belum" selected>Belum Lunas</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full text-white bg-emerald-500 hover:bg-emerald-600 focus:ring-4 focus:ring-emerald-300 font-medium rounded-lg text-sm px-5 py-3 text-center transition-all">Simpan Data Iuran</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Data Daftar Iuran Warga -->
+                <div class="lg:col-span-2">
+                    <div class="card bg-base-100 shadow-sm">
+                        <div class="card-body p-0 sm:p-6 overflow-x-auto">
+                            <table class="table table-zebra table-md w-full">
+                                <thead class="bg-base-200 text-base-content sm:rounded-box">
+                                    <tr>
+                                        <th>Nama Warga</th>
+                                        <th>Bulan</th>
+                                        <th>Jatuh Tempo</th>
+                                        <th>Status</th>
+                                        <th>Denda (Rp)</th>
+                                        <th class="text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="iuran-table-body">
+                                    <!-- Baris tabel iuran dimuat dari JS -->
+                                </tbody>
+                            </table>
+                            
+                            <div id="iuran-empty" class="hidden flex flex-col items-center justify-center py-12">
+                                <p class="text-lg font-medium text-base-content/50">Belum ada data iuran</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Jendela Popup (Modal) untuk Mengubah Laporan -->
+    <dialog id="modal_edit_laporan" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg mb-4">Edit Laporan Sampah</h3>
+            <form id="form-edit-laporan">
+                <input type="hidden" id="edit-lap-id">
+                <div class="form-control w-full mb-3">
+                    <label class="label"><span class="label-text font-medium">Nama Pelapor</span></label>
+                    <input type="text" id="edit-lap-nama" class="input input-bordered w-full" required />
+                </div>
+                <div class="form-control w-full mb-3">
+                    <label class="label"><span class="label-text font-medium">Lokasi</span></label>
+                    <input type="text" id="edit-lap-lokasi" class="input input-bordered w-full" required />
+                </div>
+                <div class="form-control w-full mb-5">
+                    <label class="label"><span class="label-text font-medium">Deskripsi</span></label>
+                    <textarea id="edit-lap-deskripsi" class="textarea textarea-bordered h-20" required></textarea>
+                </div>
+                <!-- Kita pertahankan foto lama untuk penyederhanaan UI update -->
+                <div class="modal-action">
+                    <button type="button" class="btn" onclick="document.getElementById('modal_edit_laporan').close()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
+
+    <!-- Jendela Popup (Modal) untuk Mengubah Data Iuran -->
+    <dialog id="modal_edit_iuran" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg mb-4">Edit Data Iuran</h3>
+            <form id="form-edit-iuran">
+                <input type="hidden" id="edit-iur-id">
+                <div class="form-control w-full mb-3">
+                    <label class="label"><span class="label-text font-medium">Nama Warga</span></label>
+                    <input type="text" id="edit-iur-nama" class="input input-bordered w-full" required />
+                </div>
+                <div class="form-control w-full mb-3">
+                    <label class="label"><span class="label-text font-medium">Bulan</span></label>
+                    <select id="edit-iur-bulan" class="select select-bordered w-full" required>
+                        <option value="Januari">Januari</option>
+                        <option value="Februari">Februari</option>
+                        <option value="Maret">Maret</option>
+                        <option value="April">April</option>
+                        <option value="Mei">Mei</option>
+                        <option value="Juni">Juni</option>
+                        <option value="Juli">Juli</option>
+                        <option value="Agustus">Agustus</option>
+                        <option value="September">September</option>
+                        <option value="Oktober">Oktober</option>
+                        <option value="November">November</option>
+                        <option value="Desember">Desember</option>
+                    </select>
+                </div>
+                <div class="form-control w-full mb-3">
+                    <label class="label"><span class="label-text font-medium">Tanggal Jatuh Tempo</span></label>
+                    <input type="date" id="edit-iur-jatuhtempo" class="input input-bordered w-full" required />
+                </div>
+                <div class="form-control w-full mb-5">
+                    <label class="label"><span class="label-text font-medium">Status</span></label>
+                    <select id="edit-iur-status" class="select select-bordered w-full" required>
+                        <option value="Lunas">Lunas</option>
+                        <option value="Belum">Belum Lunas</option>
+                    </select>
+                </div>
+                <div class="modal-action">
+                    <button type="button" class="btn" onclick="document.getElementById('modal_edit_iuran').close()">Batal</button>
+                    <button type="submit" class="text-white bg-emerald-500 hover:bg-emerald-600 focus:ring-4 focus:ring-emerald-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center transition-all">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
+
+    <!-- Tempat Munculnya Pesan Notifikasi Sukses/Gagal (Toast) -->
+    <div id="toast-container" class="toast toast-end z-50"></div>
+
+    <!-- Script Bawaan dari Flowbite -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.2.1/dist/flowbite.min.js"></script>
+    
+    <!-- Script Utama Buatan Sendiri untuk Menjalankan Aplikasi -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
